@@ -65,6 +65,9 @@ mod room_objects {
 
     #[cfg(feature = "seasonal-season-10")]
     pub use super::impls::Score;
+
+    #[cfg(feature = "seasonal-season-12")]
+    pub use super::impls::StructureTerminalNode;
 }
 
 /// Object wrappers allowing drawing of shapes in rooms or on the map in the

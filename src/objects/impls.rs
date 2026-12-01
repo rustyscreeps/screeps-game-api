@@ -58,6 +58,9 @@ mod reactor;
 #[cfg(feature = "seasonal-season-10")]
 mod score;
 
+#[cfg(feature = "seasonal-season-12")]
+mod structure_terminal_node;
+
 pub use self::{
     construction_site::ConstructionSite,
     cost_matrix::CostMatrix,
@@ -125,3 +128,6 @@ pub use self::reactor::Reactor;
 
 #[cfg(feature = "seasonal-season-10")]
 pub use self::score::Score;
+
+#[cfg(feature = "seasonal-season-12")]
+pub use self::structure_terminal_node::StructureTerminalNode;

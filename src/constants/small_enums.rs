@@ -62,7 +62,8 @@ impl FromReturnCode for ErrorCode {
             -14 => Err(ErrorCode::RclNotEnough),
             -15 => Err(ErrorCode::GclNotEnough),
             -16 => Err(ErrorCode::AccessDenied),
-            // SAFETY: Return codes must always be one of the values already covered
+            // SAFETY: Return codes must always be one of the values already
+            // covered
             #[cfg(feature = "unsafe-return-conversion")]
             _ => unsafe { std::hint::unreachable_unchecked() },
             #[cfg(not(feature = "unsafe-return-conversion"))]
@@ -433,7 +434,8 @@ pub enum Color {
 )]
 #[repr(u8)]
 pub enum Terrain {
-    // There's no constant for plains, but the absense of a terrain value indicates a plain
+    // There's no constant for plains, but the absense of a terrain value
+    // indicates a plain
     Plain = 0,
     // TERRAIN_MASK_WALL
     Wall = 1,
@@ -491,8 +493,8 @@ impl Part {
             Part::Tough => 10,
             Part::Heal => 250,
             Part::Claim => 600,
-            // I guess bindgen is adding a `#[non_exhaustive]` onto the enum and forcing us to do
-            // this:
+            // I guess bindgen is adding a `#[non_exhaustive]` onto the enum and
+            // forcing us to do this:
             _ => 0,
         }
     }

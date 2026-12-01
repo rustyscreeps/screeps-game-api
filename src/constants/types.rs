@@ -35,6 +35,8 @@ pub enum StructureType {
     Extractor = "extractor",
     Lab = "lab",
     Terminal = "terminal",
+    #[cfg(feature = "seasonal-season-12")]
+    TerminalNode = "terminalNode",
     Container = "container",
     Nuker = "nuker",
     Factory = "factory",
@@ -176,6 +178,8 @@ impl StructureType {
             Extractor => EXTRACTOR_HITS,
             Lab => LAB_HITS,
             Terminal => TERMINAL_HITS,
+            #[cfg(feature = "seasonal-season-12")]
+            TerminalNode => crate::constants::seasonal::season_12::TERMINAL_NODE_REPAIR_PER_TICK,
             Container => CONTAINER_HITS,
             Nuker => NUKER_HITS,
             Factory => FACTORY_HITS,
@@ -209,6 +213,8 @@ impl StructureType {
             Extractor => false,
             Lab => true,
             Terminal => true,
+            #[cfg(feature = "seasonal-season-12")]
+            TerminalNode => false,
             Container => false,
             Nuker => true,
             Factory => true,
@@ -392,7 +398,9 @@ impl ResourceType {
     pub const fn boost(self) -> Option<Boost> {
         use ResourceType::*;
         let boost = match self {
-            // these comments copied directly from JavaScript 'constants.js' file.
+            // these comments copied directly from JavaScript 'constants.js'
+            // file.
+            //
             // UH: {
             //     attack: 2
             // },

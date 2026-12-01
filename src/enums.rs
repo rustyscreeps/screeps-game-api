@@ -33,6 +33,8 @@ pub enum AttackableObject {
     StructureSpawn,
     StructureStorage,
     StructureTerminal,
+    #[cfg(feature = "seasonal-season-12")]
+    StructureTerminalNode,
     StructureTower,
     StructureWall,
 }
@@ -60,6 +62,8 @@ impl From<AttackableObject> for RoomObject {
             StructureSpawn(o) => RoomObject::from(o),
             StructureStorage(o) => RoomObject::from(o),
             StructureTerminal(o) => RoomObject::from(o),
+            #[cfg(feature = "seasonal-season-12")]
+            StructureTerminalNode(o) => RoomObject::from(o),
             StructureTower(o) => RoomObject::from(o),
             StructureWall(o) => RoomObject::from(o),
         }
@@ -89,6 +93,8 @@ impl AsRef<RoomObject> for AttackableObject {
             StructureSpawn(o) => o.as_ref(),
             StructureStorage(o) => o.as_ref(),
             StructureTerminal(o) => o.as_ref(),
+            #[cfg(feature = "seasonal-season-12")]
+            StructureTerminalNode(o) => o.as_ref(),
             StructureTower(o) => o.as_ref(),
             StructureWall(o) => o.as_ref(),
         }
@@ -158,6 +164,8 @@ pub enum ObjectWithPosition {
     StructureSpawn,
     StructureStorage,
     StructureTerminal,
+    #[cfg(feature = "seasonal-season-12")]
+    StructureTerminalNode,
     StructureTower,
     StructureWall,
     #[cfg(feature = "seasonal-season-2")]
@@ -307,6 +315,8 @@ pub enum TypedRoomObject {
     StructureSpawn,
     StructureStorage,
     StructureTerminal,
+    #[cfg(feature = "seasonal-season-12")]
+    StructureTerminalNode,
     StructureTower,
     StructureWall,
     #[cfg(feature = "seasonal-season-2")]
@@ -346,6 +356,8 @@ pub enum StructureObject {
     StructureSpawn,
     StructureStorage,
     StructureTerminal,
+    #[cfg(feature = "seasonal-season-12")]
+    StructureTerminalNode,
     StructureTower,
     StructureWall,
 }
@@ -374,6 +386,8 @@ impl StructureObject {
             StructureSpawn(_) => StructureType::Spawn,
             StructureStorage(_) => StructureType::Storage,
             StructureTerminal(_) => StructureType::Terminal,
+            #[cfg(feature = "seasonal-season-12")]
+            StructureTerminalNode(_) => StructureType::TerminalNode,
             StructureTower(_) => StructureType::Tower,
             StructureWall(_) => StructureType::Wall,
         }
@@ -486,6 +500,10 @@ impl TryFrom<StructureObject> for OwnedStructureObject {
             | StructureObject::StructurePortal(_)
             | StructureObject::StructurePowerBank(_)
             | StructureObject::StructureWall(_) => Err(OwnedStructureConversionError::NotOwnable),
+            #[cfg(feature = "seasonal-season-12")]
+            StructureObject::StructureTerminalNode(_) => {
+                Err(OwnedStructureConversionError::NotOwnable)
+            }
         }
     }
 }
@@ -524,6 +542,10 @@ impl TryFrom<StructureObject> for TransferableObject {
             | StructureObject::StructureWall(_) => {
                 Err(TransferableObjectConversionError::NotTransferable)
             }
+            #[cfg(feature = "seasonal-season-12")]
+            StructureObject::StructureTerminalNode(_) => {
+                Err(TransferableObjectConversionError::NotTransferable)
+            }
         }
     }
 }
@@ -560,6 +582,10 @@ impl TryFrom<StructureObject> for StoreObject {
             | StructureObject::StructureRampart(_)
             | StructureObject::StructureRoad(_)
             | StructureObject::StructureWall(_) => Err(StoreObjectConversionError::DoesntHaveStore),
+            #[cfg(feature = "seasonal-season-12")]
+            StructureObject::StructureTerminalNode(_) => {
+                Err(StoreObjectConversionError::DoesntHaveStore)
+            }
         }
     }
 }
@@ -588,6 +614,8 @@ impl From<Structure> for StructureObject {
             Spawn => Self::StructureSpawn(structure.unchecked_into()),
             Storage => Self::StructureStorage(structure.unchecked_into()),
             Terminal => Self::StructureTerminal(structure.unchecked_into()),
+            #[cfg(feature = "seasonal-season-12")]
+            TerminalNode => Self::StructureTerminalNode(structure.unchecked_into()),
             Tower => Self::StructureTower(structure.unchecked_into()),
             Wall => Self::StructureWall(structure.unchecked_into()),
             _ => panic!("unknown structure type for conversion into enum"),
@@ -615,6 +643,8 @@ impl StructureObject {
             Self::StructureExtractor(s) => s.as_ref(),
             Self::StructureLab(s) => s.as_ref(),
             Self::StructureTerminal(s) => s.as_ref(),
+            #[cfg(feature = "seasonal-season-12")]
+            Self::StructureTerminalNode(s) => s.as_ref(),
             Self::StructureContainer(s) => s.as_ref(),
             Self::StructureNuker(s) => s.as_ref(),
             Self::StructureFactory(s) => s.as_ref(),
@@ -641,6 +671,8 @@ impl StructureObject {
             Self::StructureExtractor(s) => Some(s),
             Self::StructureLab(s) => Some(s),
             Self::StructureTerminal(s) => Some(s),
+            #[cfg(feature = "seasonal-season-12")]
+            Self::StructureTerminalNode(_) => None,
             Self::StructureContainer(_) => None,
             Self::StructureNuker(s) => Some(s),
             Self::StructureFactory(s) => Some(s),
@@ -667,6 +699,8 @@ impl StructureObject {
             Self::StructureExtractor(_) => None,
             Self::StructureLab(s) => Some(s),
             Self::StructureTerminal(s) => Some(s),
+            #[cfg(feature = "seasonal-season-12")]
+            Self::StructureTerminalNode(_) => None,
             Self::StructureContainer(s) => Some(s),
             Self::StructureNuker(s) => Some(s),
             Self::StructureFactory(s) => Some(s),
@@ -693,6 +727,8 @@ impl StructureObject {
             Self::StructureExtractor(_) => None,
             Self::StructureLab(s) => Some(s),
             Self::StructureTerminal(s) => Some(s),
+            #[cfg(feature = "seasonal-season-12")]
+            Self::StructureTerminalNode(_) => None,
             Self::StructureContainer(s) => Some(s),
             Self::StructureNuker(s) => Some(s),
             Self::StructureFactory(s) => Some(s),
@@ -719,6 +755,8 @@ impl StructureObject {
             Self::StructureExtractor(_) => None,
             Self::StructureLab(s) => Some(s),
             Self::StructureTerminal(s) => Some(s),
+            #[cfg(feature = "seasonal-season-12")]
+            Self::StructureTerminalNode(_) => None,
             Self::StructureContainer(s) => Some(s),
             Self::StructureNuker(_) => None,
             Self::StructureFactory(s) => Some(s),
@@ -745,6 +783,8 @@ impl StructureObject {
             Self::StructureExtractor(s) => Some(s),
             Self::StructureLab(s) => Some(s),
             Self::StructureTerminal(s) => Some(s),
+            #[cfg(feature = "seasonal-season-12")]
+            Self::StructureTerminalNode(s) => Some(s),
             Self::StructureContainer(s) => Some(s),
             Self::StructureNuker(s) => Some(s),
             Self::StructureFactory(s) => Some(s),
@@ -771,6 +811,8 @@ impl StructureObject {
             Self::StructureExtractor(s) => Some(s),
             Self::StructureLab(s) => Some(s),
             Self::StructureTerminal(s) => Some(s),
+            #[cfg(feature = "seasonal-season-12")]
+            Self::StructureTerminalNode(_) => None,
             Self::StructureContainer(s) => Some(s),
             Self::StructureNuker(s) => Some(s),
             Self::StructureFactory(s) => Some(s),
@@ -797,6 +839,8 @@ impl StructureObject {
             Self::StructureExtractor(s) => Some(s),
             Self::StructureLab(s) => Some(s),
             Self::StructureTerminal(s) => Some(s),
+            #[cfg(feature = "seasonal-season-12")]
+            Self::StructureTerminalNode(_) => None,
             Self::StructureContainer(s) => Some(s),
             Self::StructureNuker(s) => Some(s),
             Self::StructureFactory(s) => Some(s),

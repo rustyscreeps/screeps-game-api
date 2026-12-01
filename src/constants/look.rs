@@ -39,8 +39,8 @@ pub enum Look {
     PowerCreeps = "powerCreep",
     Deposits = "deposit",
     Ruins = "ruin",
-    // todo these seem to not work when conditionally compiled out - they're not hurting to leave
-    // in but need to figure that out
+    // todo these seem to not work when conditionally compiled out - they're not
+    // hurting to leave in but need to figure that out
     //#[cfg(feature = "seasonal-season-1")]
     ScoreContainers = "scoreContainer",
     //#[cfg(feature = "seasonal-season-1")]

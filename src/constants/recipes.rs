@@ -102,7 +102,9 @@ impl ResourceType {
     pub const fn reaction_time(self) -> Option<u32> {
         use ResourceType::*;
         let time = match self {
-            // these comments copied directly from JavaScript 'constants.js' file.
+            // these comments copied directly from JavaScript 'constants.js'
+            // file.
+            //
             // OH: 20,
             Hydroxide => 20,
             // ZK: 5,

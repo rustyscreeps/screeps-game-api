@@ -17,6 +17,8 @@ use crate::{constants::ErrorCode, FromReturnCode};
 #[repr(i8)]
 pub enum SendErrorCode {
     NotOwner = -1,
+    #[cfg(feature = "seasonal-season-12")]
+    NoPath = -2,
     NotEnoughResources = -6,
     InvalidArgs = -10,
     Tired = -11,
@@ -40,6 +42,8 @@ impl FromReturnCode for SendErrorCode {
         match val {
             0 => Some(Ok(())),
             -1 => Some(Err(SendErrorCode::NotOwner)),
+            #[cfg(feature = "seasonal-season-12")]
+            -2 => Some(Err(SendErrorCode::NoPath)),
             -6 => Some(Err(SendErrorCode::NotEnoughResources)),
             -10 => Some(Err(SendErrorCode::InvalidArgs)),
             -11 => Some(Err(SendErrorCode::Tired)),
@@ -53,6 +57,10 @@ impl fmt::Display for SendErrorCode {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let msg: &'static str = match self {
             SendErrorCode::NotOwner => "you are not the owner of this structure",
+            #[cfg(feature = "seasonal-season-12")]
+            SendErrorCode::NoPath => {
+                "this terminal is not connected by active terminal nodes to the destination"
+            }
             SendErrorCode::NotEnoughResources => {
                 "the structure does not have the required amount of resources"
             }
