@@ -1,6 +1,9 @@
 Unreleased
 ==========
 
+0.24.0 (2026-11-30)
+===================
+
 ### Additions:
 
 - Add `Density::s11_thorium_amount` when seasonal-season-5 feature is enabled with the rebalanced
