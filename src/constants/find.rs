@@ -67,8 +67,8 @@ pub enum Find {
     HostilePowerCreeps = 121,
     Deposits = 122,
     Ruins = 123,
-    // todo these seem to not work when conditionally compiled out - they're not hurting to leave
-    // in but need to figure that out
+    // todo these seem to not work when conditionally compiled out - they're not
+    // hurting to leave in but need to figure that out
     //#[cfg(feature = "seasonal-season-1")]
     ScoreContainers = 10011,
     //#[cfg(feature = "seasonal-season-1")]

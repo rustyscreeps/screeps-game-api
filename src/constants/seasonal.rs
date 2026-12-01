@@ -132,8 +132,8 @@ pub mod season_1 {
             // match on those exact values first
             SCORE_CYCLE_CRISIS_START => ScoreCycleState::Normal,
             SCORE_CYCLE_BONUS_START => ScoreCycleState::Normal,
-            // then on the remaining ranges - these are flipped from normal in s7, which is
-            // not currently open sourced
+            // then on the remaining ranges - these are flipped from normal in
+            // s7, which is not currently open sourced
             SCORE_CYCLE_CRISIS_START..SCORE_CYCLE_CRISIS_END => ScoreCycleState::Bonus,
             SCORE_CYCLE_BONUS_START..SCORE_CYCLE_BONUS_END => ScoreCycleState::Crisis,
             _ => ScoreCycleState::Normal,
@@ -382,4 +382,23 @@ pub mod season_10 {
     ///
     /// [`Score`]: crate::objects::Score
     pub const SCORE_SPAWN_INTERVAL_TICKS: u32 = 250;
+}
+
+// Season 11 integrated into season 5 since it was a tweaked re-run
+
+/// Constants for Screeps seasonal, season 12
+///
+/// These constants are relevant to the mechanics in seasonal, season 12.
+#[cfg(feature = "seasonal-season-12")]
+pub mod season_12 {
+    /// Max hits of a [`StructureTerminalNode`], and the point at which it
+    /// becomes active after respawn
+    ///
+    /// [`StructureTerminalNode`]: crate::objects::StructureTerminalNode
+    pub const TERMINAL_NODE_HITS: u32 = 2_000_000;
+    /// Initial hits of a freshly-respawned [`StructureTerminalNode`], and its
+    /// per-tick self-repair.
+    ///
+    /// [`StructureTerminalNode`]: crate::objects::StructureTerminalNode
+    pub const TERMINAL_NODE_REPAIR_PER_TICK: u32 = 400;
 }

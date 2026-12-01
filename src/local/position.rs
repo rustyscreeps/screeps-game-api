@@ -546,8 +546,8 @@ mod test {
                         "W7N4",
                     ),
                 ),
-                // this one is in the top left room - which is either sim, or W127N127 if the
-                // sim position overrides are inactive
+                // this one is in the top left room - which is either sim, or
+                // W127N127 if the sim position overrides are inactive
                 (
                     1285u32,
                     (

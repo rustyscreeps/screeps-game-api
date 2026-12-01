@@ -40,6 +40,10 @@ extern "C" {
 
     #[wasm_bindgen(js_namespace = ["Game"], js_class = "map", static_method_of = Map, js_name = getRoomStatus, catch)]
     fn get_room_status(room_name: &JsString) -> Result<JsRoomStatusResult, JsValue>;
+
+    #[cfg(feature = "seasonal-season-12")]
+    #[wasm_bindgen(js_namespace = ["Game"], js_class = "map", static_method_of = Map, js_name = hasTerminalConnection)]
+    fn has_terminal_connection(room_1: &JsString, room_2: &JsString) -> bool;
 }
 
 /// Get an object with information about the exits from a given room, with
@@ -63,6 +67,16 @@ pub fn get_room_linear_distance(from_room: RoomName, to_room: RoomName, continuo
     let to_room = to_room.into();
 
     Map::get_room_linear_distance(&from_room, &to_room, continuous)
+}
+
+/// Check whether the terminals in two rooms are connected and can trade with
+/// each other on the current tick.
+#[cfg(feature = "seasonal-season-12")]
+pub fn has_terminal_connection(from_room: RoomName, to_room: RoomName) -> bool {
+    let from_room = from_room.into();
+    let to_room = to_room.into();
+
+    Map::has_terminal_connection(&from_room, &to_room)
 }
 
 /// Get the [`RoomTerrain`] object for any room, even one you don't have
