@@ -222,6 +222,8 @@ impl From<CreateOrderErrorCode> for ErrorCode {
 #[repr(i8)]
 pub enum DealErrorCode {
     NotOwner = -1,
+    #[cfg(feature = "seasonal-season-12")]
+    NoPath = -2,
     NotEnoughResources = -6,
     Full = -8,
     InvalidArgs = -10,
@@ -245,6 +247,8 @@ impl FromReturnCode for DealErrorCode {
         match val {
             0 => Some(Ok(())),
             -1 => Some(Err(DealErrorCode::NotOwner)),
+            #[cfg(feature = "seasonal-season-12")]
+            -2 => Some(Err(DealErrorCode::NoPath)),
             -6 => Some(Err(DealErrorCode::NotEnoughResources)),
             -8 => Some(Err(DealErrorCode::Full)),
             -10 => Some(Err(DealErrorCode::InvalidArgs)),
@@ -258,6 +262,10 @@ impl fmt::Display for DealErrorCode {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let msg: &'static str = match self {
             DealErrorCode::NotOwner => "you don't have a terminal in the target room",
+            #[cfg(feature = "seasonal-season-12")]
+            DealErrorCode::NoPath => {
+                "the order's room is not connected by active terminal nodes to your room"
+            }
             DealErrorCode::NotEnoughResources => "you don't have enough credits or resource units",
             DealErrorCode::Full => "you cannot execute more than 10 deals during one tick",
             DealErrorCode::InvalidArgs => "the arguments provided are invalid",

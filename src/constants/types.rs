@@ -144,8 +144,6 @@ impl StructureType {
                 0..=5 => 0,
                 _ => 1,
             },
-            #[cfg(feature = "seasonal-season-12")]
-            TerminalNode => 1,
             Container => 5,
             Nuker => match current_rcl {
                 0..=7 => 0,
@@ -401,7 +399,9 @@ impl ResourceType {
         use ResourceType::*;
         let boost = match self {
             // these comments copied directly from JavaScript 'constants.js'
-            // file. UH: {
+            // file.
+            //
+            // UH: {
             //     attack: 2
             // },
             UtriumHydride => Boost::Attack(2),

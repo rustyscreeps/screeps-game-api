@@ -5,6 +5,8 @@ Unreleased
 
 - Add `Density::s11_thorium_amount` when seasonal-season-5 feature is enabled with the rebalanced
   lower density amounts being used in season 11.
+- Add crate feature `seasonal-season-12` to enable season 12 mechanics - new structure
+  `StructureTerminalNode` and related constants, new function `game::map::has_terminal_connection`
 
 ### Bugfixes:
 
@@ -15,6 +17,8 @@ Unreleased
 ### Breaking:
 
 - Change `PowerEvent::target_id` from `String` to `Option<String>`; it's unset for PWR_GENERATE_OPS
+- (feat: `seasonal-season-12`): `StructureTerminal::send` and `game::market::deal` can now return
+  a NoPath error, reflecting that the terminal isn't connected by terminal nodes this tick.
 
 0.23.5 (2026-06-03)
 ===================

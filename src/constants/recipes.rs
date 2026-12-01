@@ -103,7 +103,9 @@ impl ResourceType {
         use ResourceType::*;
         let time = match self {
             // these comments copied directly from JavaScript 'constants.js'
-            // file. OH: 20,
+            // file.
+            //
+            // OH: 20,
             Hydroxide => 20,
             // ZK: 5,
             ZynthiumKeanite => 5,
