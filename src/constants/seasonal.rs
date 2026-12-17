@@ -386,19 +386,5 @@ pub mod season_10 {
 
 // Season 11 integrated into season 5 since it was a tweaked re-run
 
-/// Constants for Screeps seasonal, season 12
-///
-/// These constants are relevant to the mechanics in seasonal, season 12.
-#[cfg(feature = "seasonal-season-12")]
-pub mod season_12 {
-    /// Max hits of a [`StructureTerminalNode`], and the point at which it
-    /// becomes active after respawn
-    ///
-    /// [`StructureTerminalNode`]: crate::objects::StructureTerminalNode
-    pub const TERMINAL_NODE_HITS: u32 = 2_000_000;
-    /// Initial hits of a freshly-respawned [`StructureTerminalNode`], and its
-    /// per-tick self-repair.
-    ///
-    /// [`StructureTerminalNode`]: crate::objects::StructureTerminalNode
-    pub const TERMINAL_NODE_REPAIR_PER_TICK: u32 = 400;
-}
+// Season 12's terminal nodes became part of the main game; their constants are
+// with the rest of the game's constants

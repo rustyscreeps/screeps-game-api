@@ -593,6 +593,17 @@ pub const TERMINAL_MIN_SEND: u32 = 100;
 /// Cooldown after a terminal is used before it can be used again.
 pub const TERMINAL_COOLDOWN: u32 = 10;
 
+/// Max hits of a [`StructureTerminalNode`], and the point at which it
+/// becomes active after respawn
+///
+/// [`StructureTerminalNode`]: crate::objects::StructureTerminalNode
+pub const TERMINAL_NODE_HITS: u32 = 2_000_000;
+/// Initial hits of a freshly-respawned [`StructureTerminalNode`], and its
+/// per-tick self-repair.
+///
+/// [`StructureTerminalNode`]: crate::objects::StructureTerminalNode
+pub const TERMINAL_NODE_REPAIR_PER_TICK: u32 = 400;
+
 /// Initial hits for container structures; consider using the
 /// [`StructureType::initial_hits`] function.
 pub const CONTAINER_HITS: u32 = 250_000;

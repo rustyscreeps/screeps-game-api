@@ -51,7 +51,7 @@ mod room_objects {
         StructureInvaderCore, StructureKeeperLair, StructureLab, StructureLink, StructureNuker,
         StructureObserver, StructurePortal, StructurePowerBank, StructurePowerSpawn,
         StructureRampart, StructureRoad, StructureSpawn, StructureStorage, StructureTerminal,
-        StructureTower, StructureWall, Tombstone,
+        StructureTerminalNode, StructureTower, StructureWall, Tombstone,
     };
 
     #[cfg(feature = "seasonal-season-1")]
@@ -65,9 +65,6 @@ mod room_objects {
 
     #[cfg(feature = "seasonal-season-10")]
     pub use super::impls::Score;
-
-    #[cfg(feature = "seasonal-season-12")]
-    pub use super::impls::StructureTerminalNode;
 }
 
 /// Object wrappers allowing drawing of shapes in rooms or on the map in the

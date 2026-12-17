@@ -4,7 +4,12 @@ Unreleased
 ### Breaking:
 
 - Change `game::map::describe_exits` to return `Option<JsHashMap<Direction, RoomName>>`, returning
-  `None` on out-of-map rooms.
+  `None` on out-of-map rooms
+- Remove crate feature `seasonal-season-12` - `StructureTerminalNode` is now in the main game;
+  `game::map::has_terminal_connection` and new `NoPath` failures on `StructureTerminal::send` and
+  `game::market::deal` no longer have a feature gate
+- Move `TERMINAL_NODE_HITS` and `TERMINAL_NODE_REPAIR_PER_TICK` from
+  `constants::seasonal::season_12` to `constants`
 
 0.24.0 (2026-11-30)
 ===================
@@ -12,7 +17,7 @@ Unreleased
 ### Additions:
 
 - Add `Density::s11_thorium_amount` when seasonal-season-5 feature is enabled with the rebalanced
-  lower density amounts being used in season 11.
+  lower density amounts being used in season 11
 - Add crate feature `seasonal-season-12` to enable season 12 mechanics - new structure
   `StructureTerminalNode` and related constants, new function `game::map::has_terminal_connection`
 
@@ -26,7 +31,7 @@ Unreleased
 
 - Change `PowerEvent::target_id` from `String` to `Option<String>`; it's unset for PWR_GENERATE_OPS
 - (feat: `seasonal-season-12`): `StructureTerminal::send` and `game::market::deal` can now return
-  a NoPath error, reflecting that the terminal isn't connected by terminal nodes this tick.
+  a NoPath error, reflecting that the terminal isn't connected by terminal nodes this tick
 
 0.23.5 (2026-06-03)
 ===================
