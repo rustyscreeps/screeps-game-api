@@ -77,6 +77,6 @@ but if in `constants`, then it can just be done with `objects::Step`.
 
 [screeps discord]: https://discord.gg/screeps
 [fmt-rfcs Rust Style Guide]: https://github.com/rust-lang-nursery/fmt-rfcs/blob/master/guide/guide.md
-[Rust API Guidelines]: https://rust-lang-nursery.github.io/api-guidelines/
+[Rust API Guidelines]: https://rust-lang.github.io/api-guidelines/
 [RFC 2128]: https://github.com/rust-lang/rfcs/blob/master/text/2128-use-nested-groups.md
 [items]: https://doc.rust-lang.org/reference/items.html
