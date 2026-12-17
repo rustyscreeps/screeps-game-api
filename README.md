@@ -28,7 +28,7 @@ or come say "_Hi!_" on [the official Screeps Discord](https://discord.gg/screeps
 channel!
 
 [screeps]: https://screeps.com/
-[`wasm-pack`]: https://rustwasm.github.io/wasm-pack/
+[`wasm-pack`]: https://drager.github.io/wasm-pack/
 [screeps-starter-rust example project]: https://github.com/rustyscreeps/screeps-starter-rust/
 [actions-badge]: https://github.com/rustyscreeps/screeps-game-api/actions/workflows/check.yml/badge.svg
 [actions-builds]: https://github.com/rustyscreeps/screeps-game-api/actions/workflows/check.yml
