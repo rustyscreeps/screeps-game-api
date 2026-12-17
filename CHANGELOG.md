@@ -1,6 +1,9 @@
 Unreleased
 ==========
 
+0.25.0 (2026-12-16)
+===================
+
 ### Additions:
 
 - Add `PIXEL_DELUXE_CPU_COST` constant, the reduced bucket cost of `game::cpu::generate_pixel` for
@@ -8,13 +11,13 @@ Unreleased
 
 ### Breaking:
 
-- Change `game::map::describe_exits` to return `Option<JsHashMap<Direction, RoomName>>`, returning
-  `None` on out-of-map rooms
 - Remove crate feature `seasonal-season-12` - `StructureTerminalNode` is now in the main game;
   `game::map::has_terminal_connection` and new `NoPath` failures on `StructureTerminal::send` and
   `game::market::deal` no longer have a feature gate
 - Move `TERMINAL_NODE_HITS` and `TERMINAL_NODE_REPAIR_PER_TICK` from
   `constants::seasonal::season_12` to `constants`
+- Change `game::map::describe_exits` to return `Option<JsHashMap<Direction, RoomName>>`, returning
+  `None` on out-of-map rooms
 
 0.24.0 (2026-11-30)
 ===================
