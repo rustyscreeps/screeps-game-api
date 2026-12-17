@@ -14,7 +14,7 @@ extern "C" {
     /// the room after the ruin has decayed and does not become active until
     /// it's repaired to its full max hits (2 million hits - 5000 ticks).
     ///
-    /// [Screeps documentation](https://docs-season.screeps.com/api/#StructureTerminalNode)
+    /// [Screeps documentation](https://docs.screeps.com/api/#StructureTerminalNode)
     ///
     /// [`StructureTerminal`]: crate::objects::StructureTerminal
     #[wasm_bindgen(extends = RoomObject, extends = Structure)]
