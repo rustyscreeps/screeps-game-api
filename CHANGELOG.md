@@ -1,6 +1,11 @@
 Unreleased
 ==========
 
+### Breaking:
+
+- Change `game::map::describe_exits` to return `Option<JsHashMap<Direction, RoomName>>`, returning
+  `None` on out-of-map rooms.
+
 0.24.0 (2026-11-30)
 ===================
 
