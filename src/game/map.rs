@@ -20,8 +20,8 @@ extern "C" {
     #[wasm_bindgen(js_name = "map")]
     type Map;
 
-    #[wasm_bindgen(js_namespace = ["Game"], js_class = "map", static_method_of = Map, js_name = describeExits)]
-    fn describe_exits(room_name: &JsString) -> Object;
+    #[wasm_bindgen(js_namespace = ["Game"], js_class = "map", static_method_of = Map, js_name = describeExits, catch)]
+    fn describe_exits(room_name: &JsString) -> Result<Option<Object>, JsValue>;
 
     #[wasm_bindgen(js_namespace = ["Game"], js_class = "map", static_method_of = Map, js_name = findExit)]
     fn find_exit(from_room: &JsString, to_room: &JsString, options: &JsValue) -> i8;
@@ -50,11 +50,18 @@ extern "C" {
 /// [`JsString`] versions of direction integers as keys and [`JsString`]
 /// room names as values.
 ///
+/// Returns `None` for a room that isn't part of the world map, which the
+/// game answers with `null` (an exception from the call can occur on private
+/// servers and is answered the same way).
+///
 /// [Screeps documentation](https://docs.screeps.com/api/#Game.map.describeExits)
-pub fn describe_exits(room_name: RoomName) -> JsHashMap<Direction, RoomName> {
+pub fn describe_exits(room_name: RoomName) -> Option<JsHashMap<Direction, RoomName>> {
     let room_name = room_name.into();
 
-    Map::describe_exits(&room_name).into()
+    Map::describe_exits(&room_name)
+        .ok()
+        .flatten()
+        .map(JsHashMap::from)
 }
 
 /// Get the distance used for range calculations between two rooms,
