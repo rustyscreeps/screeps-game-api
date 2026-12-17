@@ -1,6 +1,11 @@
 Unreleased
 ==========
 
+### Additions:
+
+- Add `PIXEL_DELUXE_CPU_COST` constant, the reduced bucket cost of `game::cpu::generate_pixel` for
+  accounts with the Pixelization Deluxe Upgrade
+
 ### Breaking:
 
 - Change `game::map::describe_exits` to return `Option<JsHashMap<Direction, RoomName>>`, returning

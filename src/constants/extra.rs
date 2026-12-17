@@ -205,6 +205,17 @@ pub const MOVE_POWER: u32 = 2;
 /// [`game::notify`]: crate::game::notify
 pub const NOTIFY_MAX_LENGTH: u32 = 500;
 
+/// Cost, paid from [`CpuInfo::bucket`], to generate a pixel using
+/// [`CpuInfo::generate_pixel`] for an account with the Pixelization Deluxe
+/// Upgrade, in place of [`PIXEL_CPU_COST`]
+///
+/// [Announcement](https://store.steampowered.com/news/app/464350/view/701031762452546328)
+///
+/// [`CpuInfo::bucket`]: crate::game::cpu::bucket
+/// [`CpuInfo::generate_pixel`]: crate::game::cpu::generate_pixel
+/// [`PIXEL_CPU_COST`]: crate::constants::PIXEL_CPU_COST
+pub const PIXEL_DELUXE_CPU_COST: u32 = 9_000;
+
 /// Maximum carry capacity of a [`PowerCreep`] per level
 ///
 /// [Code reference](https://github.com/screeps/engine/blob/c6c4fc9e656f160e0e0174b0dd9a817d2dd18976/src/processor/global-intents/power/upgradePowerCreep.js#L46)
