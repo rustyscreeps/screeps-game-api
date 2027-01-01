@@ -1,6 +1,11 @@
 Unreleased
 ==========
 
+### Bugfixes:
+
+- Add missing `RclNotEnough` variant to `RenewErrorCode`, returned by `PowerCreep::renew` when
+  the target power spawn is inactive
+
 0.25.0 (2026-12-16)
 ===================
 

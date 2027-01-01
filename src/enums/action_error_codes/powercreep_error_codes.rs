@@ -583,6 +583,7 @@ pub enum RenewErrorCode {
     Busy = -4,
     InvalidTarget = -7,
     NotInRange = -9,
+    RclNotEnough = -14,
 }
 
 impl FromReturnCode for RenewErrorCode {
@@ -605,6 +606,7 @@ impl FromReturnCode for RenewErrorCode {
             -4 => Some(Err(RenewErrorCode::Busy)),
             -7 => Some(Err(RenewErrorCode::InvalidTarget)),
             -9 => Some(Err(RenewErrorCode::NotInRange)),
+            -14 => Some(Err(RenewErrorCode::RclNotEnough)),
             _ => None,
         }
     }
@@ -617,6 +619,9 @@ impl fmt::Display for RenewErrorCode {
             RenewErrorCode::Busy => "the power creep is not spawned in the world",
             RenewErrorCode::InvalidTarget => "the target is not a valid power bank object",
             RenewErrorCode::NotInRange => "the target is too far away",
+            RenewErrorCode::RclNotEnough => {
+                "your room controller level is insufficient to use the target power spawn"
+            }
         };
 
         write!(f, "{}", msg)
