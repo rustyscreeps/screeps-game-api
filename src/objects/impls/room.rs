@@ -871,8 +871,16 @@ pub enum EventType {
 #[serde(rename_all = "camelCase")]
 pub struct AttackEvent {
     pub target_id: String,
+    #[serde(deserialize_with = "deserialize_damage")]
     pub damage: u32,
     pub attack_type: AttackType,
+}
+
+fn deserialize_damage<'de, D>(deserializer: D) -> Result<u32, D::Error>
+where
+    D: Deserializer<'de>,
+{
+    f64::deserialize(deserializer).map(|damage| damage as u32)
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Deserialize_repr, Serialize_repr)]

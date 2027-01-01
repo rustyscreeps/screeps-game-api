@@ -1,6 +1,11 @@
 Unreleased
 ==========
 
+### Bugfixes:
+
+- Fix `Room::get_event_log` panicking on attack events with fractional damage, as logged for
+  power bank hit back damage; the damage is now truncated
+
 0.25.0 (2026-12-16)
 ===================
 
